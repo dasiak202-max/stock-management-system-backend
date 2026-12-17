@@ -5,6 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,8 +15,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 
 import rw.kessy.stock_management_system.domain.ProductCategory;
 import rw.kessy.stock_management_system.service.ProductCategoryService;
@@ -22,7 +22,6 @@ import rw.kessy.stock_management_system.service.ProductCategoryService;
 @RestController
 @RequestMapping("/api/product-categories")
 public class ProductCategoryController {
-    
     @Autowired
     private ProductCategoryService productCategoryService;
 
@@ -37,9 +36,9 @@ public class ProductCategoryController {
         return new ResponseEntity<>(productCategoryService.getAll(), HttpStatus.OK);
     }
 
-    @GetMapping ("/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<?> getById(@PathVariable UUID id) {
-        Optional<ProductCategory> found= productCategoryService.getById(id);
+        Optional<ProductCategory> found = productCategoryService.getById(id);
         if (found.isPresent()) {
             return new ResponseEntity<>(found.get(), HttpStatus.OK);
         } else {
@@ -47,23 +46,28 @@ public class ProductCategoryController {
         }
     }
 
-    @PutMapping ("/update/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody ProductCategory productCategory) {
         String message = productCategoryService.update(id, productCategory);
-        if (message.equals("The Product category updated successfully")) {
+        if (message.equals("Product category updated successfully")) {
             return new ResponseEntity<>(message, HttpStatus.OK);
         } else {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
     }
 
-    @DeleteMapping ("/delete/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable UUID id) {
         String message = productCategoryService.delete(id);
-        if (message.equals("The Product category deleted successfully")) {
+        if (message.equals("Product category deleted successfully")) {
             return new ResponseEntity<>(message, HttpStatus.OK);
         } else {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
+    }
+
+    @GetMapping("/unused")
+    public ResponseEntity<List<ProductCategory>> getUnused() {
+        return new ResponseEntity<>(productCategoryService.getUnused(), HttpStatus.OK);
     }
 }

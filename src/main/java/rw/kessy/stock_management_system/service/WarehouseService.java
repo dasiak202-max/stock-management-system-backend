@@ -12,13 +12,12 @@ import rw.kessy.stock_management_system.repository.WarehouseRepository;
 
 @Service
 public class WarehouseService {
-
     @Autowired
     private WarehouseRepository warehouseRepository;
 
     public String save(Warehouse warehouse) {
         warehouseRepository.save(warehouse);
-        return "The Warehouse saved successfully";
+        return "Warehouse saved successfully";
     }
 
     public List<Warehouse> getAll() {
@@ -29,24 +28,29 @@ public class WarehouseService {
         return warehouseRepository.findById(id);
     }
 
-    public String update(UUID id, Warehouse newData){
+    public String update(UUID id, Warehouse newWarehouse) {
         Optional<Warehouse> found = warehouseRepository.findById(id);
-        if (found.isEmpty()) {
-            return "Warehouse with that id does not exist";
-        } 
-        Warehouse existing = found.get();
-        existing.setWarehouseNumber(newData.getWarehouseNumber());
-        existing.setName(newData.getName());
-        warehouseRepository.save(existing);
-        return "Warehouse updated successfully";
-    }
-
-    public String delete(UUID id){
-        if (!warehouseRepository.existsById(id)) {
-            return "Warehouse with that id does not exist";
+        if (found.isPresent()) {
+            Warehouse existing = found.get();
+            existing.setWarehouseNumber(newWarehouse.getWarehouseNumber());
+            existing.setName(newWarehouse.getName());
+            warehouseRepository.save(existing);
+            return "Warehouse updated successfully";
+        } else {
+            return "The warehouse with that id does not exist";
         }
-        warehouseRepository.deleteById(id);
-        return "Warehouse deleted successfully";
     }
 
+    public String delete(UUID id) {
+        if (warehouseRepository.existsById(id)) {
+            warehouseRepository.deleteById(id);
+            return "Warehouse deleted successfully";
+        } else {
+            return "The warehouse with that id does not exist";
+        }
+    }
+
+    public List<Warehouse> getFreeWarehouses() {
+        return warehouseRepository.findFreeWarehouses();
+    }
 }

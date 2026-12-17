@@ -22,7 +22,6 @@ import rw.kessy.stock_management_system.service.WarehouseService;
 @RestController
 @RequestMapping("/api/warehouses")
 public class WarehouseController {
-
     @Autowired
     private WarehouseService warehouseService;
 
@@ -66,5 +65,9 @@ public class WarehouseController {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
     }
-    
+
+    @GetMapping("/free")
+    public ResponseEntity<List<Warehouse>> getFree() {
+        return new ResponseEntity<>(warehouseService.getFreeWarehouses(), HttpStatus.OK);
+    }
 }

@@ -15,84 +15,48 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "stock_order")
-public class Stockorder {
+public class StockOrder {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    private String orderReference;
-    private String totalAmount;;
-    
     private LocalDate orderDate;
 
     @Enumerated(EnumType.STRING)
     private StockOrderStatus status;
 
+    private String orderReference;
+    private int totalAmount;
+
     @ManyToOne
     @JoinColumn(name = "vendor_id")
     private Vendor vendor;
 
-    @ManyToOne 
+    @ManyToOne
     @JoinColumn(name = "storekeeper_id")
     private Storekeeper storekeeper;
 
-    public Stockorder(){
-
-    }
-    public UUID getId() {
-        return id;
+    public StockOrder() {
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
 
-    public LocalDate getOrderDate() {
-        return orderDate;
-    }
+    public LocalDate getOrderDate() { return orderDate; }
+    public void setOrderDate(LocalDate orderDate) { this.orderDate = orderDate; }
 
-    public void setOrderDate(LocalDate orderDate) {
-        this.orderDate = orderDate;
-    }
+    public StockOrderStatus getStatus() { return status; }
+    public void setStatus(StockOrderStatus status) { this.status = status; }
 
-    public StockOrderStatus getStatus() {
-        return status;
-    }
+    public String getOrderReference() { return orderReference; }
+    public void setOrderReference(String orderReference) { this.orderReference = orderReference; }
 
-    public void setStatus(StockOrderStatus status) {
-        this.status = status;
-    }
+    public int getTotalAmount() { return totalAmount; }
+    public void setTotalAmount(int totalAmount) { this.totalAmount = totalAmount; }
 
-    public Vendor getVendor() {
-        return vendor;
-    }
+    public Vendor getVendor() { return vendor; }
+    public void setVendor(Vendor vendor) { this.vendor = vendor; }
 
-    public void setVendor(Vendor vendor) {
-        this.vendor = vendor;
-    }
-
-    public String getOrderReference() {
-        return orderReference;
-    }
-
-    public void setOrderReference(String orderReference) {
-        this.orderReference = orderReference;
-    }
-
-    public String getTotalAmount() {
-        return totalAmount;
-    }
-
-    public void setTotalAmount(String totalAmount) {
-        this.totalAmount = totalAmount;
-    }
-
-    public Storekeeper getStorekeeper() {
-        return storekeeper;
-    }
-
-    public void setStorekeeper(Storekeeper storekeeper) {
-        this.storekeeper = storekeeper;
-    }
-
+    public Storekeeper getStorekeeper() { return storekeeper; }
+    public void setStorekeeper(Storekeeper storekeeper) { this.storekeeper = storekeeper; }
 }

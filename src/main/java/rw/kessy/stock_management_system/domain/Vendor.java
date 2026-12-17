@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
 @Entity
 @Table(name = "vendor")
 public class Vendor {
@@ -36,7 +35,6 @@ public class Vendor {
         this.id = id;
     }
 
-   
     public String getPhone() {
         return phone;
     }

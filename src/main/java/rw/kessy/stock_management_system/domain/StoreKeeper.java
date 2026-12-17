@@ -13,13 +13,10 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-@Entity 
-@Table (name = "storekeeper")
-
-
+@Entity
+@Table(name = "storekeeper")
 public class Storekeeper {
-
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
@@ -27,71 +24,36 @@ public class Storekeeper {
     private String lastName;
     private String phone;
 
-    @ManyToOne 
-    @JoinColumn (name= "warehouse_id")
+    @ManyToOne
+    @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
 
-    @ManyToMany 
+    @ManyToMany
     @JoinTable(
         name = "storekeeper_product_category",
         joinColumns = @JoinColumn(name = "storekeeper_id"),
         inverseJoinColumns = @JoinColumn(name = "product_category_id")
     )
-
     private List<ProductCategory> productCategories;
 
-    public Storekeeper(){
-
+    public Storekeeper() {
     }
 
-    public UUID getId() {
-        return id;
-    }
+    public UUID getId() { return id; }
+    public void setId(UUID id) { this.id = id; }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public String getFirstName() {
-        return firstName;
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
 
-    public String getLastName() {
-        return lastName;
-    }
+    public Warehouse getWarehouse() { return warehouse; }
+    public void setWarehouse(Warehouse warehouse) { this.warehouse = warehouse; }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public Warehouse getWarehouse() {
-        return warehouse;
-    }
-
-    public void setWarehouse(Warehouse warehouse) {
-        this.warehouse = warehouse;
-    }
-
-    public List<ProductCategory> getProductCategories() {
-        return productCategories;
-    }
-
-    public void setProductCategories(List<ProductCategory> productCategories) {
-        this.productCategories = productCategories;
-    }
-
-
-    
+    public List<ProductCategory> getProductCategories() { return productCategories; }
+    public void setProductCategories(List<ProductCategory> productCategories) { this.productCategories = productCategories; }
 }

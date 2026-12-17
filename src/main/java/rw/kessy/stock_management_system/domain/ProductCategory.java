@@ -26,9 +26,7 @@ public class ProductCategory {
     private List<Storekeeper> storekeepers;
 
     public ProductCategory(){
-
     }
-
 
     public UUID getId() {
         return id;

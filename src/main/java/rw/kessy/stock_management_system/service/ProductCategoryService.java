@@ -10,16 +10,14 @@ import org.springframework.stereotype.Service;
 import rw.kessy.stock_management_system.domain.ProductCategory;
 import rw.kessy.stock_management_system.repository.ProductCategoryRepository;
 
-
 @Service
 public class ProductCategoryService {
-
-    @Autowired 
+    @Autowired
     private ProductCategoryRepository productCategoryRepository;
 
     public String save(ProductCategory productCategory) {
         productCategoryRepository.save(productCategory);
-        return "The Product category saved successfully";
+        return "Product category saved successfully";
     }
 
     public List<ProductCategory> getAll() {
@@ -30,23 +28,28 @@ public class ProductCategoryService {
         return productCategoryRepository.findById(id);
     }
 
-    public String update(UUID id, ProductCategory newData){
+    public String update(UUID id, ProductCategory newCategory) {
         Optional<ProductCategory> found = productCategoryRepository.findById(id);
-        if (found.isEmpty()) {
-            return "Product category with that id does not exist";
-        } 
-        ProductCategory existing = found.get();
-        existing.setName(newData.getName());
-        productCategoryRepository.save(existing);
-        return "Product category updated successfully";
+        if (found.isPresent()) {
+            ProductCategory existing = found.get();
+            existing.setName(newCategory.getName());
+            productCategoryRepository.save(existing);
+            return "Product category updated successfully";
+        } else {
+            return "The product category with that id does not exist";
+        }
     }
 
-    public String delete(UUID id){
-        if (!productCategoryRepository.existsById(id)) {
-            return "Product category with that id does not exist";
+    public String delete(UUID id) {
+        if (productCategoryRepository.existsById(id)) {
+            productCategoryRepository.deleteById(id);
+            return "Product category deleted successfully";
+        } else {
+            return "The product category with that id does not exist";
         }
-        productCategoryRepository.deleteById(id);
-        return "Product category deleted successfully";
     }
-    
+
+    public List<ProductCategory> getUnused() {
+        return productCategoryRepository.findUnusedProductCategories();
+    }
 }
